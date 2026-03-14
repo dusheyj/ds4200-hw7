@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sporting Clays — Break More Clay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #E85A0A;
+      --orange-light: #FF7A2F;
+      --green: #1A3D2B;
+      --green-mid: #2D6A4F;
+      --cream: #F8F2E6;
+      --charcoal: #1C1C1C;
+      --white: #FFFFFF;
+      --accent: #FFD166;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--charcoal);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--orange);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      padding: 1rem 0;
+    }
+    .nav-logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+    }
+    nav ul li a {
+      display: block;
+      padding: 1.2rem 1.2rem;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s, background 0.2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--accent);
+      background: rgba(255,255,255,0.06);
+    }
+    nav ul li a.active {
+      border-bottom: 3px solid var(--orange);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 560px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1587502537745-84b86da1204f?w=1600&q=80') center/cover no-repeat;
+      filter: brightness(0.45) saturate(1.2);
+      transform: scale(1.04);
+      animation: heroZoom 12s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.00); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,61,43,0.92) 0%, transparent 55%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 4rem;
+      max-width: 900px;
+      animation: fadeUp 1s 0.3s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 8rem);
+      color: var(--white);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      display: block;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.15rem;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      border: 2px solid var(--orange);
+    }
+    .btn-primary:hover {
+      background: var(--orange-light);
+      border-color: var(--orange-light);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.6);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--charcoal);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .stat {
+      flex: 1;
+      max-width: 260px;
+      padding: 1.8rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      animation: fadeUp 0.8s both;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.35rem;
+    }
+
+    /* MAIN CONTENT */
+    .section {
+      padding: 6rem 2rem;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.8rem;
+    }
+    .section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      color: var(--green);
+      line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    /* INTRO GRID */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .intro-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 1.4rem;
+    }
+    .intro-text p:first-of-type::first-letter {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      float: left;
+      line-height: 0.75;
+      margin-right: 0.12em;
+      color: var(--orange);
+    }
+    .intro-image {
+      position: relative;
+    }
+    .intro-image img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+    .img-label {
+      position: absolute;
+      bottom: 0; left: 0;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 1.2rem;
+    }
+    .intro-image::before {
+      content: '';
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 100%; height: 100%;
+      border: 3px solid var(--green-mid);
+      z-index: -1;
+    }
+
+    /* HIGHLIGHT CARDS */
+    .cards {
+      background: var(--green);
+      padding: 5rem 2rem;
+    }
+    .cards-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .cards-header {
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    .cards-header span { color: var(--accent); }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.1);
+    }
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.8rem;
+    }
+    .card p {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: 4rem 2rem 2rem;
+      border-top: 4px solid var(--orange);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo { margin-bottom: 1rem; font-size: 2rem; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.7rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin-bottom: 0.7rem;
+      text-decoration: none;
+    }
+    .contact-line:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .social-links a:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      .intro-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-content { padding: 2rem; }
+      .stats-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Break<span>Clay</span></div>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="courses.html">Courses & Stations</a></li>
+      <li><a href="tips.html">Beginner Tips</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🎯 The Sport of a Thousand Angles</div>
+      <h1>Welcome to <em>Sporting Clays</em></h1>
+      <p class="hero-desc">Discover the most dynamic and exhilarating shooting sport in the world — where every station is a new challenge, every target a new puzzle, and every shot a new opportunity to improve.</p>
+      <a href="courses.html" class="btn btn-primary">Explore the Course</a>
+      <a href="tips.html" class="btn btn-outline">Beginner Tips</a>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Stations Per Course</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100</div>
+      <div class="stat-label">Targets Per Round</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Target Presentations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1M+</div>
+      <div class="stat-label">U.S. Participants</div>
+    </div>
+  </div>
+
+  <!-- INTRO SECTION -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p class="section-label">What Is Sporting Clays?</p>
+          <h2>Golf With a Shotgun</h2>
+          <p>Sporting Clays is often called "golf with a shotgun" — and for good reason. Just like a round of golf takes you across varied terrain with different challenges at every hole, a sporting clays course sends you through forests, fields, and valleys, each station presenting a completely unique set of clay target trajectories. No two stations are alike, and no two rounds are ever the same.</p>
+          <p>Originating in England in the early 20th century as a way for hunters to sharpen their shooting skills in the off-season, sporting clays has evolved into one of the fastest-growing competitive shooting sports in the United States and around the world. It blends athleticism, strategy, focus, and the raw thrill of hitting a fast-moving target out of the sky.</p>
+          <p>Unlike trap or skeet shooting, which are fired from fixed positions with predictable trajectories, sporting clays machines can be set to throw targets in virtually any direction — high, low, crossing, incoming, overhead, or rolling along the ground. This variety is precisely what makes the sport so captivating and so challenging for newcomers and seasoned veterans alike.</p>
+          <a href="courses.html" class="btn btn-primary" style="margin-top:1rem;">See Course Details →</a>
+        </div>
+        <div class="intro-image">
+          <img src="https://images.unsplash.com/photo-1609940533534-193c853d5f2a?w=800&q=80" alt="Shooter at a sporting clays station in the field"/>
+          <div class="img-label">On the Course</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards">
+    <div class="cards-inner">
+      <h2 class="cards-header">Why You'll <span>Love</span> This Sport</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🌲</div>
+          <h3>Outdoors & Active</h3>
+          <p>Every course winds through natural scenery — woods, ponds, open fields. You'll walk several miles per round while enjoying fresh air, wildlife, and stunning landscapes.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Always a Challenge</h3>
+          <p>No station is ever exactly the same. Wind, light, and machine settings change every presentation. The sport constantly demands focus, adaptation, and sharp hand-eye coordination.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">👥</div>
+          <h3>Social & Welcoming</h3>
+          <p>Squads of 4–6 shooters move through the course together, making it a deeply social experience. The sporting clays community is known for being inclusive and encouraging toward newcomers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">Break<span>Clay</span></div>
+        <p>Your home for everything sporting clays — from beginner guides and course breakdowns to gear reviews and competition tips. Get out there and break more clay.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses & Stations</a></li>
+          <li><a href="tips.html">Beginner Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@breakclay.com" class="contact-line">📧 hello@breakclay.com</a>
+        <a href="https://instagram.com/breakclay" class="contact-line">📸 @breakclay</a>
+        <a href="https://facebook.com/breakclaysport" class="contact-line">📘 BreakClaySport</a>
+        <a href="https://twitter.com/breakclay" class="contact-line">🐦 @breakclay</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BreakClay. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://instagram.com/breakclay" title="Instagram">IG</a>
+        <a href="https://facebook.com/breakclaysport" title="Facebook">FB</a>
+        <a href="https://twitter.com/breakclay" title="Twitter">TW</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

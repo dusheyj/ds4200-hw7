@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beginner Tips — BreakClay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #E85A0A;
+      --orange-light: #FF7A2F;
+      --green: #1A3D2B;
+      --green-mid: #2D6A4F;
+      --cream: #F8F2E6;
+      --charcoal: #1C1C1C;
+      --white: #FFFFFF;
+      --accent: #FFD166;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--charcoal);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--orange);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      padding: 1rem 0;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+    }
+    nav ul li a {
+      display: block;
+      padding: 1.2rem 1.2rem;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s, background 0.2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--accent);
+      background: rgba(255,255,255,0.06);
+    }
+    nav ul li a.active {
+      border-bottom: 3px solid var(--orange);
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: var(--orange);
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'TIPS';
+      position: absolute;
+      right: -1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18rem;
+      color: rgba(0,0,0,0.1);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .page-header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.6);
+    }
+    .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--white); }
+    .breadcrumb span { color: var(--white); }
+    .page-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      color: var(--white);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+    }
+    .page-header h2 em {
+      display: block;
+      color: var(--charcoal);
+      font-style: normal;
+    }
+    .page-header p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-top: 1.5rem;
+    }
+
+    /* SECTIONS */
+    .section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.6rem;
+    }
+    .section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      color: var(--green);
+      line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    /* INTRO GRID */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .intro-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 1.4rem;
+    }
+    .intro-image {
+      position: relative;
+    }
+    .intro-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .intro-image::before {
+      content: '';
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 100%; height: 100%;
+      border: 3px solid var(--green-mid);
+      z-index: -1;
+    }
+    .img-caption {
+      background: var(--green);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+      padding: 0.6rem 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* TIPS LIST */
+    .tips-section {
+      background: var(--charcoal);
+      padding: 5rem 2rem;
+    }
+    .tips-inner { max-width: 1100px; margin: 0 auto; }
+    .tips-inner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .tips-inner .section-label { color: var(--orange-light); }
+    .tips-inner > p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      max-width: 620px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+    .tips-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .tip-item {
+      background: rgba(255,255,255,0.05);
+      border-left: 4px solid var(--orange);
+      padding: 1.8rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .tip-item:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: var(--accent);
+    }
+    .tip-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--orange);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    .tip-item h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.7rem;
+    }
+    .tip-item p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ESSENTIALS */
+    .essentials-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .essentials-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 1.4rem;
+    }
+    .gear-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+    .gear-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    .gear-list li:last-child { border-bottom: none; }
+    .gear-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .gear-list li strong { display: block; margin-bottom: 0.2rem; }
+    .callout-box {
+      background: var(--green);
+      padding: 2.5rem;
+      margin-top: 0;
+    }
+    .callout-box h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+    .callout-box p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .callout-box p:last-child { margin-bottom: 0; }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: 4rem 2rem 2rem;
+      border-top: 4px solid var(--orange);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 1rem; font-size: 2rem; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.7rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin-bottom: 0.7rem;
+      text-decoration: none;
+    }
+    .contact-line:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .social-links a:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      .intro-grid, .essentials-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .tips-list { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Break<span>Clay</span></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses & Stations</a></li>
+      <li><a href="tips.html" class="active">Beginner Tips</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Beginner Tips</span>
+      </div>
+      <h2>Beginner <em>Tips & Advice</em></h2>
+      <p>New to sporting clays? Don't worry — everyone starts somewhere. Here's what you need to know to show up confident, shoot safely, and start breaking clay from day one.</p>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p class="section-label">Getting Started</p>
+          <h2>Your First Day on the Course</h2>
+          <p>Walking up to your first sporting clays station can feel a little intimidating — there's a new vocabulary to learn, rules to follow, etiquette to understand, and the technical challenge of actually hitting a fast-moving clay target. The good news is that sporting clays is one of the most beginner-friendly shooting sports out there, and the community is almost universally welcoming to newcomers.</p>
+          <p>Before your first visit, it's a great idea to take a lesson from a certified instructor. Even just one or two sessions can dramatically accelerate your development by establishing proper gun mount technique, stance, and visual focus habits from the very beginning — before any bad habits have a chance to form. Many clubs offer beginner clinics at very reasonable prices.</p>
+          <p>On your first day, don't put pressure on yourself to score well. Instead, focus on safety, on calling for each bird clearly and confidently, and on watching the clay break out of the machine before mounting the gun. The more deliberately you practice these fundamentals early on, the faster your scores will improve in the long run. Remember, even the best competitors in the world were beginners once.</p>
+        </div>
+        <div class="intro-image">
+          <img src="https://images.unsplash.com/photo-1574115671517-c32d9e608db6?w=800&q=80" alt="Beginner receiving coaching at a shooting range outdoors"/>
+          <div class="img-caption">A certified instructor can transform your early development</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS LIST -->
+  <section class="tips-section">
+    <div class="tips-inner">
+      <p class="section-label">Essential Advice</p>
+      <h2>10 Tips for New Shooters</h2>
+      <p>Here are the ten most important pieces of advice from experienced shooters and certified instructors for anyone just getting started in sporting clays.</p>
+      <ul class="tips-list">
+        <li class="tip-item">
+          <div class="tip-num">TIP 01</div>
+          <h3>Safety First, Always</h3>
+          <p>Always keep the muzzle pointed in a safe direction. Keep your finger off the trigger until ready to shoot. Keep the gun unloaded until you're at the station and it's your turn. These three rules are non-negotiable.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 02</div>
+          <h3>Watch the Bird Break</h3>
+          <p>Before you even think about mounting your gun, watch the target machine and note where the clay launches from. Always observe a "look bird" (a non-shooting preview) to understand the target's flight path at each new station.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 03</div>
+          <h3>Mount Consistently</h3>
+          <p>A consistent gun mount — same cheek position, same shoulder pocket, same grip every single time — is the foundation of accurate shooting. Practice dry mounting at home to build muscle memory before hitting the course.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 04</div>
+          <h3>Focus on the Target</h3>
+          <p>Your eyes should be locked hard on the leading edge of the clay, not on the barrel of the gun. Let your subconscious calculate the lead — trust your hands to follow where your eyes are looking.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 05</div>
+          <h3>Swing Through the Bird</h3>
+          <p>A common beginner mistake is stopping the gun swing at the moment of firing. Keep the gun moving through the shot and follow through after pulling the trigger — stopping causes misses behind the target.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 06</div>
+          <h3>Pick the Right Shell</h3>
+          <p>For beginners, a standard 12-gauge shell with #8 or #7.5 shot is ideal. Avoid heavy loads early on — the extra recoil builds bad flinch habits. Lighter loads let you focus on technique without discomfort.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 07</div>
+          <h3>Control Your Hold Point</h3>
+          <p>Your hold point is where you point the gun before calling for the bird. Position it between the trap machine and your intended kill point — this gives you enough time to read the target before mounting the gun to it.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 08</div>
+          <h3>Stay Relaxed</h3>
+          <p>Tension in your hands, arms, and shoulders will kill your accuracy. Take a slow breath before each station, loosen your grip, and approach each shot with calm focus. Tense shooters rush — and rushing causes misses.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 09</div>
+          <h3>Take a Lesson</h3>
+          <p>Even one session with an NSCA-certified instructor is worth more than twenty self-taught rounds. An expert eye can spot technical flaws that you can't self-diagnose and give you specific, actionable corrections.</p>
+        </li>
+        <li class="tip-item">
+          <div class="tip-num">TIP 10</div>
+          <h3>Enjoy the Process</h3>
+          <p>Sporting clays is meant to be fun. Don't fixate on your score — celebrate every bird you break, learn from every miss, and soak in the beautiful outdoor settings most courses are set in. Progress comes with time and enjoyment.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ESSENTIALS SECTION -->
+  <section class="section" style="background: #F0EBE0;">
+    <div class="section-inner">
+      <div class="essentials-grid">
+        <div class="essentials-text">
+          <p class="section-label">What to Bring</p>
+          <h2>Essential Gear for Beginners</h2>
+          <p>You don't need to spend a fortune to get started in sporting clays. Most clubs rent shotguns and sell ammunition on-site, so for your very first visit you can literally show up with just a few pieces of personal safety gear. As you develop in the sport, you can invest in your own equipment over time.</p>
+          <p>The most important items to own from day one are your hearing and eye protection. Shooting without them is both dangerous and uncomfortable. Beyond that, comfortable outdoor clothing and sturdy footwear suitable for walking on uneven terrain will serve you well on most courses.</p>
+          <ul class="gear-list">
+            <li>
+              <div class="gear-icon">🥽</div>
+              <div>
+                <strong>Shooting Glasses</strong>
+                Clear or yellow-tinted lenses protect eyes from pellets, clay fragments, and shell casings. Yellow tint enhances target visibility on overcast days.
+              </div>
+            </li>
+            <li>
+              <div class="gear-icon">🎧</div>
+              <div>
+                <strong>Hearing Protection</strong>
+                Electronic earmuffs are the gold standard — they block gunfire but allow normal conversation. Foam earplugs work in a pinch but aren't ideal long-term.
+              </div>
+            </li>
+            <li>
+              <div class="gear-icon">🧤</div>
+              <div>
+                <strong>Shooting Vest or Gloves</strong>
+                A shooting vest with a padded shoulder protects against recoil and holds shells conveniently. Lightweight gloves improve grip in cold or wet conditions.
+              </div>
+            </li>
+            <li>
+              <div class="gear-icon">👟</div>
+              <div>
+                <strong>Sturdy Footwear</strong>
+                Trails on a sporting clays course can be muddy, wet, and uneven. Waterproof hiking boots or trail runners keep you comfortable through a full round.
+              </div>
+            </li>
+            <li>
+              <div class="gear-icon">🔫</div>
+              <div>
+                <strong>Over/Under Shotgun (When Ready)</strong>
+                An over/under (O/U) 12-gauge is the most popular choice for sporting clays. Browning, Beretta, and Caesar Guerini are trusted brands at various price points.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout-box">
+            <h3>Borrow Before You Buy</h3>
+            <p>Almost every sporting clays club has rental shotguns available for beginners. Borrow a gun for your first several rounds before investing in your own — this lets you try different styles and get advice from instructors about what fits your physique and shooting style.</p>
+            <p>When you're ready to purchase, consider having a gunfit professional assess your dimensions. A gun that doesn't fit your body correctly will make it much harder to shoot accurately, no matter how much you practice.</p>
+          </div>
+          <div class="callout-box" style="background: var(--orange); margin-top: 1.5rem;">
+            <h3 style="color: var(--white);">Find Your Local Club</h3>
+            <p style="color: rgba(255,255,255,0.9);">The NSCA (National Sporting Clays Association) website has a searchable directory of registered clubs across the United States. Most clubs welcome walk-in recreational shooters, no membership required. Simply call ahead to confirm hours and availability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Break<span>Clay</span></a>
+        <p>Your home for everything sporting clays — from beginner guides and course breakdowns to gear reviews and competition tips. Get out there and break more clay.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses & Stations</a></li>
+          <li><a href="tips.html">Beginner Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@breakclay.com" class="contact-line">📧 hello@breakclay.com</a>
+        <a href="https://instagram.com/breakclay" class="contact-line">📸 @breakclay</a>
+        <a href="https://facebook.com/breakclaysport" class="contact-line">📘 BreakClaySport</a>
+        <a href="https://twitter.com/breakclay" class="contact-line">🐦 @breakclay</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BreakClay. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://instagram.com/breakclay" title="Instagram">IG</a>
+        <a href="https://facebook.com/breakclaysport" title="Facebook">FB</a>
+        <a href="https://twitter.com/breakclay" title="Twitter">TW</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
